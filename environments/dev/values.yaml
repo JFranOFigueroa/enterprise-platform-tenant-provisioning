@@ -1,0 +1,31 @@
+global:
+  environment: dev
+namespace:
+  create: true
+  name: apps-tenant-provisioning-dev
+quota:
+  enabled: true
+  hard:
+    requests.cpu: '2'
+    requests.memory: 4Gi
+    limits.cpu: '3'
+    limits.memory: 6Gi
+    pods: '20'
+    persistentvolumeclaims: '4'
+  limitRange:
+    enabled: true
+    defaultRequest:
+      cpu: 50m
+      memory: 64Mi
+    default:
+      cpu: 500m
+      memory: 512Mi
+    max:
+      cpu: '2'
+      memory: 4Gi
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  hosts: []
+  tls: []
