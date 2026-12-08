@@ -24,14 +24,17 @@ spec:
         platform.enterprise/environment: "{{ .env }}"
     spec:
       project: enterprise-apps
-      source:
-        repoURL: https://github.com/JFranOFigueroa/enterprise-platform-tenant-provisioning.git
-        targetRevision: main
-        path: chart
-        helm:
-          releaseName: tenant-provisioning
-          valueFiles:
-            - environments/{{ .env }}/values.yaml
+      sources:
+        - repoURL: https://github.com/JFranOFigueroa/enterprise-platform-tenant-provisioning.git
+          targetRevision: main
+          ref: values
+        - repoURL: https://github.com/JFranOFigueroa/enterprise-platform-tenant-provisioning.git
+          targetRevision: main
+          path: chart
+          helm:
+            releaseName: tenant-provisioning
+            valueFiles:
+              - $values/environments/{{ .env }}/values.yaml
       destination:
         server: https://kubernetes.default.svc
         namespace: "apps-tenant-provisioning-{{ .env }}"
