@@ -25,6 +25,12 @@ The ArgoCD API token used by TPS to trigger tenant syncs is a platform
 integration credential. In sealed mode the plaintext repository credential is
 not rendered by this chart; provision it through the platform onboarding flow.
 
+Each environment uses a `fullnameOverride` so cluster-scoped RBAC and
+`gitops`-namespace objects do not collide across `dev`, `qa` and `prod`. The
+shared `tenants-repo-credentials` Secret is rendered only by `dev` through
+`argocdRepositorySecret.enabled`; `qa` and `prod` reuse the same repository
+credential.
+
 ## Validation
 
 ```bash
