@@ -1,3 +1,4 @@
+fullnameOverride: tenant-provisioning-qa
 global:
   environment: qa
 namespace:
@@ -29,3 +30,5 @@ ingress:
   annotations: {}
   hosts: []
   tls: []
+argocdRepositorySecret:
+  enabled: false

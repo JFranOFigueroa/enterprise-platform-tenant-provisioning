@@ -1,3 +1,4 @@
+fullnameOverride: tenant-provisioning-prod
 global:
   environment: prod
 image:
@@ -71,3 +72,5 @@ quota:
     max:
       cpu: '8'
       memory: 16Gi
+argocdRepositorySecret:
+  enabled: false

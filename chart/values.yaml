@@ -38,6 +38,8 @@ secrets:
   argocdToken: CHANGE_ME
   sealed: false
   encryptedData: {}
+argocdRepositorySecret:
+  enabled: true
 ingress:
   enabled: false
   className: nginx
